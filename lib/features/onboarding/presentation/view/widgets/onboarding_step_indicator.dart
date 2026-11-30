@@ -5,11 +5,13 @@ class CustomOnboardingPageIndicator extends StatelessWidget {
   const CustomOnboardingPageIndicator({
     required this.currentPage,
     required this.pageCount,
+    this.scale = 1,
     super.key,
   });
 
   final int currentPage;
   final int pageCount;
+  final double scale;
 
   @override
   Widget build(BuildContext context) {
@@ -20,12 +22,12 @@ class CustomOnboardingPageIndicator extends StatelessWidget {
 
         return AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          margin: const EdgeInsets.symmetric(horizontal: 4),
-          width: isSelected ? 15 : 6,
-          height: 6,
+          margin: EdgeInsets.symmetric(horizontal: 4 * scale),
+          width: (isSelected ? 15 : 6) * scale,
+          height: 6 * scale,
           decoration: BoxDecoration(
             color: isSelected ? AppColors.orange : const Color(0xFFD5DCE5),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(20 * scale),
           ),
         );
       }),

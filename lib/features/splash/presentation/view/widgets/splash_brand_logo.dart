@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 
 class CustomSplashLogo extends StatelessWidget {
-  const CustomSplashLogo({super.key});
+  const CustomSplashLogo({this.size = 180, super.key});
+
+  final double size;
 
   @override
   Widget build(BuildContext context) {
     return Image.asset(
       'assets/images/brand/logo_full.png',
-      width: 180,
-      height: 190,
+      width: size,
+      height: size * (190 / 180),
       fit: BoxFit.contain,
     );
   }

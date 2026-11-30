@@ -5,28 +5,30 @@ class CustomOnboardingButton extends StatelessWidget {
   const CustomOnboardingButton({
     required this.label,
     required this.onPressed,
+    this.scale = 1,
     super.key,
   });
 
   final String label;
   final VoidCallback onPressed;
+  final double scale;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
-      height: 56,
+      height: 56 * scale,
       child: OutlinedButton(
         onPressed: onPressed,
         style:
             OutlinedButton.styleFrom(
               backgroundColor: AppColors.white,
               foregroundColor: AppColors.navy,
-              side: const BorderSide(color: AppColors.orange, width: 1.5),
+              side: BorderSide(color: AppColors.orange, width: 1.5 * scale),
               shape: const StadiumBorder(),
               shadowColor: AppColors.orange.withValues(alpha: 0.24),
               elevation: 5,
-              padding: const EdgeInsets.symmetric(horizontal: 24),
+              padding: EdgeInsets.symmetric(horizontal: 24 * scale),
             ).copyWith(
               overlayColor: WidgetStatePropertyAll(
                 AppColors.orange.withValues(alpha: 0.08),
@@ -34,7 +36,7 @@ class CustomOnboardingButton extends StatelessWidget {
             ),
         child: Text(
           label,
-          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+          style: TextStyle(fontSize: 15 * scale, fontWeight: FontWeight.w600),
         ),
       ),
     );

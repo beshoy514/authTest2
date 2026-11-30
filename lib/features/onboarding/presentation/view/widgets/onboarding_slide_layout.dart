@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:clean_ops/core/constants/brand_colors.dart';
 import 'package:clean_ops/features/onboarding/presentation/models/onboarding_slide_model.dart';
 import 'package:clean_ops/features/onboarding/presentation/view/widgets/onboarding_floating_brand_logo.dart';
@@ -28,50 +30,82 @@ class CustomOnboardingSlide extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
     final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
+    final screenHeight = media.size.height;
+    final screenWidth = media.size.width;
+    final isLandscape = screenWidth > screenHeight;
+    final isCompact = screenHeight < 780 || screenWidth < 360 || isLandscape;
+    final scale = math
+        .min(screenWidth / 390, screenHeight / 844)
+        .clamp(0.82, 1.0)
+        .toDouble();
+    final heroHeight = math.min(
+      screenHeight *
+          (isLandscape
+              ? 0.38
+              : isCompact
+              ? 0.48
+              : 0.533),
+      screenWidth * 1.3,
+    );
+    final contentTopSpacing =
+        screenHeight *
+        (isLandscape
+            ? 0.035
+            : isCompact
+            ? 0.046
+            : 0.0592);
+    final titleDescriptionSpacing =
+        screenHeight *
+        (isLandscape
+            ? 0.018
+            : isCompact
+            ? 0.02
+            : 0.0213);
+    final indicatorButtonSpacing =
+        screenHeight *
+        (isLandscape
+            ? 0.025
+            : isCompact
+            ? 0.034
+            : 0.038);
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final screenHeight = constraints.maxHeight;
-        final isCompact = screenHeight < 780;
-        final heroHeight = screenHeight * (isCompact ? 0.48 : 0.533);
-        final contentTopSpacing = screenHeight * (isCompact ? 0.046 : 0.0592);
-        final titleDescriptionSpacing =
-            screenHeight * (isCompact ? 0.02 : 0.0213);
-        final indicatorButtonSpacing =
-            screenHeight * (isCompact ? 0.034 : 0.038);
-
-        return Column(
-          children: [
-            SizedBox(
-              width: double.infinity,
-              height: heroHeight,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  CustomOnboardingImage(
-                    imagePath: slide.imageAsset,
-                    fit: BoxFit.cover,
-                  ),
-                  const CustomOnboardingBrandLogo(),
-                  CustomOnboardingHeader(
-                    showBackButton: pageIndex > 0,
-                    onBack: onBack,
-                    onSkip: onSkip,
-                  ),
-                ],
+    return Column(
+      children: [
+        SizedBox(
+          width: double.infinity,
+          height: heroHeight,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              CustomOnboardingImage(
+                imagePath: slide.imageAsset,
+                fit: BoxFit.cover,
               ),
-            ),
-            Expanded(
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 390),
-                  child: Padding(
-                    padding: EdgeInsetsDirectional.only(
-                      top: contentTopSpacing,
-                      bottom: bottomInset + (isCompact ? 8 : 12),
-                    ),
-                    child: Column(
+              const CustomOnboardingBrandLogo(),
+              CustomOnboardingHeader(
+                showBackButton: pageIndex > 0,
+                onBack: onBack,
+                onSkip: onSkip,
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 390),
+              child: Padding(
+                padding: EdgeInsetsDirectional.only(
+                  top: contentTopSpacing,
+                  bottom: bottomInset + (isCompact ? 8 : 12) * scale,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Text(
@@ -79,44 +113,57 @@ class CustomOnboardingSlide extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: GoogleFonts.plusJakartaSans(
                             color: AppColors.navy,
-                            fontSize: 31,
+                            fontSize: 31 * scale,
                             height: 40 / 31,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                        SizedBox(height: titleDescriptionSpacing),
-                        Text(
-                          slide.description,
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.plusJakartaSans(
-                            color: const Color(0xFF1F2937),
-                            fontSize: 15,
-                            height: 23 / 15,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        const Spacer(),
-                        CustomOnboardingPageIndicator(
-                          currentPage: pageIndex,
-                          pageCount: pageCount,
-                        ),
-                        SizedBox(height: indicatorButtonSpacing),
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 26),
-                          child: CustomOnboardingButton(
-                            label: slide.actionLabel,
-                            onPressed: onContinue,
+                          padding: EdgeInsets.only(
+                            top: titleDescriptionSpacing,
+                          ),
+                          child: Text(
+                            slide.description,
+                            textAlign: TextAlign.center,
+                            style: GoogleFonts.plusJakartaSans(
+                              color: const Color(0xFF1F2937),
+                              fontSize: 15 * scale,
+                              height: 23 / 15,
+                              fontWeight: FontWeight.w400,
+                            ),
                           ),
                         ),
                       ],
                     ),
-                  ),
+                    Column(
+                      children: [
+                        CustomOnboardingPageIndicator(
+                          currentPage: pageIndex,
+                          pageCount: pageCount,
+                          scale: scale,
+                        ),
+                        Padding(
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                            26 * scale,
+                            indicatorButtonSpacing,
+                            26 * scale,
+                            0,
+                          ),
+                          child: CustomOnboardingButton(
+                            label: slide.actionLabel,
+                            onPressed: onContinue,
+                            scale: scale,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
             ),
-          ],
-        );
-      },
+          ),
+        ),
+      ],
     );
   }
 }

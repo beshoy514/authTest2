@@ -1,5 +1,5 @@
 import 'package:clean_ops/core/routing/app_route_configuration.dart';
-import 'package:clean_ops/core/services/dependency_injection.dart';
+import 'package:clean_ops/core/di/dependency_injection.dart';
 import 'package:clean_ops/core/theme/app_theme_configuration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

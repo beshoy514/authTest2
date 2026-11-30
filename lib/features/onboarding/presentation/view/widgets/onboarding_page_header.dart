@@ -23,12 +23,15 @@ class CustomOnboardingHeader extends StatelessWidget {
       left: 18,
       right: 18,
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          if (showBackButton)
-            CustomOnboardingBackButton(onPressed: onBack)
-          else
-            const SizedBox(width: 34, height: 34),
-          const Spacer(),
+          Visibility(
+            visible: showBackButton,
+            maintainSize: true,
+            maintainAnimation: true,
+            maintainState: true,
+            child: CustomOnboardingBackButton(onPressed: onBack),
+          ),
           CustomOnboardingSkipButton(onPressed: onSkip),
         ],
       ),

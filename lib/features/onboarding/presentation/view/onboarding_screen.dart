@@ -1,5 +1,5 @@
 import 'package:clean_ops/core/routing/app_route_configuration.dart';
-import 'package:clean_ops/core/services/dependency_injection.dart';
+import 'package:clean_ops/core/di/dependency_injection.dart';
 import 'package:clean_ops/features/onboarding/presentation/view/widgets/onboarding_screen_layout.dart';
 import 'package:clean_ops/features/onboarding/presentation/view_model/onboarding_flow_cubit.dart';
 import 'package:clean_ops/features/onboarding/presentation/view_model/onboarding_progress_state.dart';
@@ -17,7 +17,7 @@ class OnboardingView extends StatelessWidget {
       child: BlocListener<OnboardingCubit, OnboardingState>(
         listenWhen: (previous, current) =>
             !previous.completed && current.completed,
-        listener: (context, state) => context.go(AppRouter.kHomeView),
+        listener: (context, state) => context.go(AppRouter.kLoginView),
         child: const OnboardingViewBody(),
       ),
     );

@@ -1,1 +1,0 @@
-enum SplashDestination { onboarding, home }

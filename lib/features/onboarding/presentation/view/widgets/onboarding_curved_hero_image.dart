@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 class CustomOnboardingImage extends StatelessWidget {
   const CustomOnboardingImage({
     required this.imagePath,
-    this.width = double.infinity,
-    this.height = double.infinity,
+    this.width,
+    this.height,
     this.borderRadius = BorderRadius.zero,
     this.fit = BoxFit.cover,
     this.alignment = Alignment.center,
@@ -20,20 +20,16 @@ class CustomOnboardingImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: width,
-      height: height,
-      child: ClipRRect(
-        borderRadius: borderRadius,
-        child: ClipPath(
-          clipper: const _OnboardingImageClipper(),
-          child: Image.asset(
-            imagePath,
-            width: width,
-            height: height,
-            fit: fit,
-            alignment: alignment,
-          ),
+    return ClipRRect(
+      borderRadius: borderRadius,
+      child: ClipPath(
+        clipper: const _OnboardingImageClipper(),
+        child: Image.asset(
+          imagePath,
+          width: width,
+          height: height,
+          fit: fit,
+          alignment: alignment,
         ),
       ),
     );
