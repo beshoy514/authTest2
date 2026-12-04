@@ -67,6 +67,7 @@ class _AuthFormFieldState extends State<AuthFormField> {
           validator: widget.validator,
           onChanged: widget.onChanged,
           autovalidateMode: AutovalidateMode.onUserInteraction,
+          maxLines: 1,
           textAlignVertical: TextAlignVertical.center,
           obscureText: widget.isPassword && _obscureText,
           style: TextStyle(color: AppColors.navy, fontSize: 14),

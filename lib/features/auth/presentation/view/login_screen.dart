@@ -78,7 +78,7 @@ class _LoginViewState extends State<LoginView> {
               iconAsset: 'icon_mail.svg',
               height: 54,
               controller: _identityController,
-              keyboardType: TextInputType.emailAddress,
+              keyboardType: TextInputType.text,
               validator: AuthValidators.email,
             ),
             const SizedBox(height: 14),

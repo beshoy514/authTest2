@@ -52,7 +52,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
             hint: 'Email',
             iconAsset: 'icon_mail.svg',
             controller: _emailController,
-            keyboardType: TextInputType.emailAddress,
+            keyboardType: TextInputType.text,
             validator: AuthValidators.email,
           ),
           const SizedBox(height: 28),

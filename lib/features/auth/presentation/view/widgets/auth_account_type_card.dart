@@ -44,7 +44,7 @@ class AuthAccountTypeCard extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
         height: 94,
-        padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 5),
+        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 5),
         decoration: BoxDecoration(
           color: enabled ? AppColors.white : const Color(0xFFD9DADD),
           borderRadius: BorderRadius.circular(20),

@@ -217,11 +217,9 @@ class _SignupViewBodyState extends State<_SignupViewBody> {
                   iconAsset: _fields[index].icon,
                   controller: _controller(_fields[index].label),
                   fieldKey: _fields[index].confirm ? _confirmFieldKey : null,
-                  keyboardType: _fields[index].email
-                      ? TextInputType.emailAddress
-                      : _fields[index].phone
+                  keyboardType: _fields[index].phone
                       ? TextInputType.phone
-                      : null,
+                      : TextInputType.text,
                   validator: _fields[index].confirm
                       ? (value) => AuthValidators.matchesPassword(
                           value,
