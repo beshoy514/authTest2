@@ -205,30 +205,35 @@ class _SignupViewBodyState extends State<_SignupViewBody> {
                     ? 16
                     : 26,
               ),
-              Row(
-                children: [
-                  for (final type
-                      in widget.accountType == SignupAccountType.fieldTeamMember
-                          ? const [
-                              SignupAccountType.citizen,
-                              SignupAccountType.fieldTeamMember,
-                            ]
-                          : SignupAccountType.values) ...[
-                    if (type == SignupAccountType.fieldTeamMember &&
-                        widget.accountType == SignupAccountType.fieldTeamMember)
-                      const Spacer()
-                    else if (type != SignupAccountType.citizen)
-                      const SizedBox(width: 10),
-                    AuthAccountTypeCard(
-                      type: type,
-                      selected: state.accountType == type,
-                      expand:
-                          widget.accountType !=
-                          SignupAccountType.fieldTeamMember,
-                      onTap: () => _openAccountType(type),
-                    ),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final type
+                        in widget.accountType ==
+                                SignupAccountType.fieldTeamMember
+                            ? const [
+                                SignupAccountType.citizen,
+                                SignupAccountType.fieldTeamMember,
+                              ]
+                            : SignupAccountType.values) ...[
+                      if (type == SignupAccountType.fieldTeamMember &&
+                          widget.accountType ==
+                              SignupAccountType.fieldTeamMember)
+                        const Spacer()
+                      else if (type != SignupAccountType.citizen)
+                        const SizedBox(width: 10),
+                      AuthAccountTypeCard(
+                        type: type,
+                        selected: state.accountType == type,
+                        expand:
+                            widget.accountType !=
+                            SignupAccountType.fieldTeamMember,
+                        onTap: () => _openAccountType(type),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
               SizedBox(
                 height: widget.accountType == SignupAccountType.fieldTeamMember

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:clean_ops/core/widgets/custom_brand_mark.dart';
 import 'package:clean_ops/core/widgets/custom_brand_wordmark.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +20,7 @@ class CustomOnboardingBrandLogo extends StatelessWidget {
     final markSize = 47 * scale;
     final wordmarkWidth = 120 * scale;
     return Positioned(
-      top: top * scale,
+      top: math.max(top * scale, MediaQuery.viewPaddingOf(context).top + 8),
       left: screenWidth * (112 / 390),
       child: SizedBox(
         width: 171 * scale,

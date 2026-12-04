@@ -41,7 +41,7 @@ class CustomOnboardingSlide extends StatelessWidget {
         .toDouble();
     final heroHeight = math.min(
       470 * scale,
-      screenHeight * (isLandscape ? 0.58 : 0.68),
+      screenHeight * (isLandscape ? 0.45 : 0.68),
     );
     final contentTopSpacing = 30 * scale;
     final titleDescriptionSpacing = 18 * scale;
@@ -69,71 +69,81 @@ class CustomOnboardingSlide extends StatelessWidget {
           ),
         ),
         Expanded(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 390),
-              child: Padding(
-                padding: EdgeInsetsDirectional.only(
-                  top: contentTopSpacing,
-                  bottom: bottomInset + 20 * scale,
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          slide.title,
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.plusJakartaSans(
-                            color: AppColors.navy,
-                            fontSize: 31 * scale,
-                            height: 40 / 31,
-                            fontWeight: FontWeight.w700,
+          // Scrolls on short or landscape screens, fills the space otherwise.
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: 390,
+                    minHeight: constraints.maxHeight,
+                  ),
+                  child: IntrinsicHeight(
+                    child: Padding(
+                      padding: EdgeInsetsDirectional.only(
+                        top: contentTopSpacing,
+                        bottom: bottomInset + 20 * scale,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                slide.title,
+                                textAlign: TextAlign.center,
+                                style: GoogleFonts.plusJakartaSans(
+                                  color: AppColors.navy,
+                                  fontSize: 31 * scale,
+                                  height: 40 / 31,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.only(
+                                  top: titleDescriptionSpacing,
+                                ),
+                                child: Text(
+                                  slide.description,
+                                  textAlign: TextAlign.center,
+                                  style: GoogleFonts.plusJakartaSans(
+                                    color: const Color(0xFF1F2937),
+                                    fontSize: 15 * scale,
+                                    height: 23 / 15,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                        Padding(
-                          padding: EdgeInsets.only(
-                            top: titleDescriptionSpacing,
+                          Column(
+                            children: [
+                              CustomOnboardingPageIndicator(
+                                currentPage: pageIndex,
+                                pageCount: pageCount,
+                                scale: scale,
+                              ),
+                              Padding(
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                  26 * scale,
+                                  indicatorButtonSpacing,
+                                  26 * scale,
+                                  0,
+                                ),
+                                child: CustomOnboardingButton(
+                                  label: slide.actionLabel,
+                                  onPressed: onContinue,
+                                  scale: scale,
+                                ),
+                              ),
+                            ],
                           ),
-                          child: Text(
-                            slide.description,
-                            textAlign: TextAlign.center,
-                            style: GoogleFonts.plusJakartaSans(
-                              color: const Color(0xFF1F2937),
-                              fontSize: 15 * scale,
-                              height: 23 / 15,
-                              fontWeight: FontWeight.w400,
-                            ),
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                    Column(
-                      children: [
-                        CustomOnboardingPageIndicator(
-                          currentPage: pageIndex,
-                          pageCount: pageCount,
-                          scale: scale,
-                        ),
-                        Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                            26 * scale,
-                            indicatorButtonSpacing,
-                            26 * scale,
-                            0,
-                          ),
-                          child: CustomOnboardingButton(
-                            label: slide.actionLabel,
-                            onPressed: onContinue,
-                            scale: scale,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),

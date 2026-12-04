@@ -13,8 +13,8 @@ class CheckEmailView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => RecoveryScreenShell(
     onBack: () => context.go(AppRouter.kForgotPasswordView),
-    bottom: Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    bottom: Wrap(
+      alignment: WrapAlignment.center,
       children: [
         const Text(
           "Didn't receive the email? ",

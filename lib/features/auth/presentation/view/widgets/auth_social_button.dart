@@ -37,7 +37,7 @@ class AuthSocialButton extends StatelessWidget {
               height: 22,
             ),
             const SizedBox(width: 12),
-            Text('Continue with $provider'),
+            Flexible(child: Text('Continue with $provider')),
           ],
         ),
       ),

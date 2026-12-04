@@ -158,12 +158,14 @@ class _ApprovalStep extends StatelessWidget {
         size: 16,
       ),
       const SizedBox(width: 9),
-      Text(
-        label,
-        style: TextStyle(
-          color: completed ? AppColors.navy : AppColors.authMuted,
-          fontSize: 11,
-          fontWeight: completed ? FontWeight.w600 : FontWeight.w400,
+      Expanded(
+        child: Text(
+          label,
+          style: TextStyle(
+            color: completed ? AppColors.navy : AppColors.authMuted,
+            fontSize: 11,
+            fontWeight: completed ? FontWeight.w600 : FontWeight.w400,
+          ),
         ),
       ),
     ],

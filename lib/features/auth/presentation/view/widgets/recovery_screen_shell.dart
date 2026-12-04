@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:clean_ops/core/constants/brand_colors.dart';
 import 'package:clean_ops/features/auth/presentation/view/widgets/auth_back_button.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +31,7 @@ class RecoveryScreenShell extends StatelessWidget {
         child: SafeArea(
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: width * .062,
+              horizontal: math.max(width * .062, (width - 480) / 2),
               vertical: 8,
             ),
             child: Column(

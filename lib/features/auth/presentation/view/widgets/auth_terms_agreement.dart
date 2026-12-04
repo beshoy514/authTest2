@@ -36,7 +36,10 @@ class AuthTermsAgreement extends StatelessWidget {
                 side: WidgetStateBorderSide.resolveWith(
                   (states) => states.contains(WidgetState.selected)
                       ? BorderSide.none
-                      : const BorderSide(color: AppColors.authMuted, width: 1.5),
+                      : const BorderSide(
+                          color: AppColors.authMuted,
+                          width: 1.5,
+                        ),
                 ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(5),
