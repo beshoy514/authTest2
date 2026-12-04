@@ -61,7 +61,7 @@ void main() {
 
     expect(formKey.currentState!.validate(), isFalse);
     await tester.pumpAndSettle();
-    expect(find.text('This field is required.'), findsOneWidget);
+    expect(find.text('Please enter your email address.'), findsOneWidget);
 
     final input = tester.widget<InputDecorator>(find.byType(InputDecorator));
     expect(input.decoration.errorBorder, isA<OutlineInputBorder>());
@@ -72,7 +72,7 @@ void main() {
 
     await tester.enterText(find.byType(TextFormField), 'user@example.com');
     await tester.pumpAndSettle();
-    expect(find.text('This field is required.'), findsNothing);
+    expect(find.text('Please enter your email address.'), findsNothing);
     expect(formKey.currentState!.validate(), isTrue);
   });
 }

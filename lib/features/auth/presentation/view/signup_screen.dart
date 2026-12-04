@@ -53,7 +53,11 @@ class _SignupViewBodyState extends State<_SignupViewBody> {
 
   List<_SignupField> get _fields => switch (widget.accountType) {
     SignupAccountType.citizen => const [
-      _SignupField('Full Name', 'icon_person.svg'),
+      _SignupField(
+        'Full Name',
+        'icon_person.svg',
+        emptyMessage: 'Please enter your full name.',
+      ),
       _SignupField('Email Address', 'icon_mail.svg', email: true),
       _SignupField('Password', 'icon_lock.svg', password: true),
       _SignupField(
@@ -64,10 +68,22 @@ class _SignupViewBodyState extends State<_SignupViewBody> {
       ),
     ],
     SignupAccountType.operatorCompany => const [
-      _SignupField('Company Name', 'chip_company.svg'),
-      _SignupField('Service Area', 'icon_map_pin.svg'),
+      _SignupField(
+        'Company Name',
+        'chip_company.svg',
+        emptyMessage: 'Please enter your company name.',
+      ),
+      _SignupField(
+        'Service Area',
+        'icon_map_pin.svg',
+        emptyMessage: 'Please enter your service area.',
+      ),
       _SignupField('Contact Phone Number', 'icon_phone.svg', phone: true),
-      _SignupField('Manager Name', 'icon_person.svg'),
+      _SignupField(
+        'Manager Name',
+        'icon_person.svg',
+        emptyMessage: "Please enter the manager's name.",
+      ),
       _SignupField('Work Email', 'icon_mail.svg', email: true),
       _SignupField('Password', 'icon_lock.svg', password: true),
       _SignupField(
@@ -78,10 +94,18 @@ class _SignupViewBodyState extends State<_SignupViewBody> {
       ),
     ],
     SignupAccountType.fieldTeamMember => const [
-      _SignupField('Full Name', 'icon_person.svg'),
+      _SignupField(
+        'Full Name',
+        'icon_person.svg',
+        emptyMessage: 'Please enter your full name.',
+      ),
       _SignupField('Email Address', 'icon_mail.svg', email: true),
       _SignupField('Contact Phone Number', 'icon_phone.svg', phone: true),
-      _SignupField('Company Code (invite code)', 'icon_key.svg'),
+      _SignupField(
+        'Company Code (invite code)',
+        'icon_key.svg',
+        emptyMessage: 'Please enter your company invite code.',
+      ),
       _SignupField('Password', 'icon_lock.svg', password: true),
       _SignupField(
         'Confirm Password',
@@ -231,7 +255,9 @@ class _SignupViewBodyState extends State<_SignupViewBody> {
                       ? AuthValidators.phone
                       : _fields[index].password
                       ? AuthValidators.password
-                      : AuthValidators.notEmpty,
+                      : AuthValidators.requiredField(
+                          _fields[index].emptyMessage!,
+                        ),
                   onChanged: _fields[index].password && !_fields[index].confirm
                       ? (_) {
                           if (_confirmFieldKey
@@ -302,6 +328,7 @@ class _SignupField {
     this.phone = false,
     this.password = false,
     this.confirm = false,
+    this.emptyMessage,
   });
 
   final String label;
@@ -310,4 +337,5 @@ class _SignupField {
   final bool phone;
   final bool password;
   final bool confirm;
+  final String? emptyMessage;
 }

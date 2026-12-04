@@ -27,7 +27,8 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
 
   @override
   Widget build(BuildContext context) => RecoveryScreenShell(
-    onBack: () => context.pop(),
+    onBack: () =>
+        context.canPop() ? context.pop() : context.go(AppRouter.kLoginView),
     bottom: TextButton(
       onPressed: () => context.go(AppRouter.kLoginView),
       child: const Text(

@@ -25,7 +25,7 @@ class _LoginViewState extends State<LoginView> {
   final _formKey = GlobalKey<FormState>();
   final _identityController = TextEditingController();
   final _passwordController = TextEditingController();
-  bool _rememberMe = true;
+  bool _rememberMe = false;
 
   @override
   void dispose() {
@@ -87,7 +87,9 @@ class _LoginViewState extends State<LoginView> {
               iconAsset: 'icon_lock.svg',
               height: 54,
               controller: _passwordController,
-              validator: AuthValidators.notEmpty,
+              validator: AuthValidators.requiredField(
+                'Please enter your password.',
+              ),
               isPassword: true,
             ),
             const SizedBox(height: 26),

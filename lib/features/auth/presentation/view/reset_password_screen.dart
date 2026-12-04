@@ -29,7 +29,8 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
 
   @override
   Widget build(BuildContext context) => RecoveryScreenShell(
-    onBack: () => context.pop(),
+    onBack: () =>
+        context.canPop() ? context.pop() : context.go(AppRouter.kLoginView),
     child: Form(
       key: _formKey,
       child: Column(

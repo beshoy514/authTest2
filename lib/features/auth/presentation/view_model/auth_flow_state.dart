@@ -5,7 +5,7 @@ enum SignupAccountType { citizen, operatorCompany, fieldTeamMember }
 class AuthFlowState extends Equatable {
   const AuthFlowState({
     this.accountType = SignupAccountType.citizen,
-    this.acceptedTerms = true,
+    this.acceptedTerms = false,
   });
 
   final SignupAccountType accountType;

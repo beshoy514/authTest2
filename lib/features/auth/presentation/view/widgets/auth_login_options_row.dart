@@ -23,7 +23,11 @@ class AuthLoginOptionsRow extends StatelessWidget {
           value: rememberMe,
           onChanged: onRememberChanged,
           activeColor: AppColors.orange,
-          side: BorderSide.none,
+          side: WidgetStateBorderSide.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? BorderSide.none
+                : const BorderSide(color: AppColors.authMuted, width: 1.5),
+          ),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
         ),
       ),
