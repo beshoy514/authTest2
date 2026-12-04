@@ -10,8 +10,8 @@ class AuthBrandHeader extends StatelessWidget {
     return Center(
       child: Image.asset(
         'assets/images/brand/logo_horizontal.png',
-        width: width * 0.52,
-        height: 74,
+        width: (width * 0.56).clamp(190, 220).toDouble(),
+        height: 78,
         fit: BoxFit.contain,
         errorBuilder: (context, error, stackTrace) => Text(
           'CleanOps',
@@ -31,12 +31,22 @@ class AuthPageHeading extends StatelessWidget {
     required this.title,
     required this.subtitle,
     this.compact = false,
+    this.titleFontSize,
+    this.titleLineHeight,
+    this.subtitleSpacing,
+    this.subtitleFontSize,
+    this.subtitleLineHeight,
     super.key,
   });
 
   final String title;
   final String subtitle;
   final bool compact;
+  final double? titleFontSize;
+  final double? titleLineHeight;
+  final double? subtitleSpacing;
+  final double? subtitleFontSize;
+  final double? subtitleLineHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -48,19 +58,24 @@ class AuthPageHeading extends StatelessWidget {
           textAlign: TextAlign.center,
           style: TextStyle(
             color: AppColors.navy,
-            fontSize: (width * (compact ? 0.052 : 0.058)).clamp(20, 25).toDouble(),
+            fontSize:
+                titleFontSize ??
+                (width * (compact ? 0.067 : 0.072))
+                    .clamp(21, compact ? 26 : 29)
+                    .toDouble(),
             fontWeight: FontWeight.w700,
-            height: 1.16,
+            height: titleLineHeight ?? (compact ? 1.35 : 1.14),
           ),
         ),
-        const SizedBox(height: 5),
+        SizedBox(height: subtitleSpacing ?? (compact ? 7 : 12)),
         Text(
           subtitle,
           textAlign: TextAlign.center,
           style: TextStyle(
             color: AppColors.authMuted,
-            fontSize: (width * 0.034).clamp(12, 14).toDouble(),
-            height: 1.4,
+            fontSize:
+                subtitleFontSize ?? (width * 0.036).clamp(13, 14).toDouble(),
+            height: subtitleLineHeight ?? 1.5,
           ),
         ),
       ],

@@ -1,8 +1,8 @@
 import 'package:clean_ops/core/constants/brand_colors.dart';
 import 'package:clean_ops/features/onboarding/presentation/models/onboarding_slide_content.dart';
 import 'package:clean_ops/features/onboarding/presentation/view/widgets/onboarding_swipe_pager.dart';
-import 'package:clean_ops/features/onboarding/presentation/view_model/onboarding_flow_cubit.dart';
-import 'package:clean_ops/features/onboarding/presentation/view_model/onboarding_progress_state.dart';
+import 'package:clean_ops/features/onboarding/presentation/view_model/onboarding_cubit.dart';
+import 'package:clean_ops/features/onboarding/presentation/view_model/onboarding_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

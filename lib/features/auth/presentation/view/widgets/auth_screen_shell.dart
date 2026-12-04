@@ -20,12 +20,17 @@ class AuthScreenShell extends StatelessWidget {
         child: SafeArea(
           child: LayoutBuilder(
             builder: (context, constraints) => SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               padding: EdgeInsets.symmetric(
-                horizontal: (constraints.maxWidth * 0.075).clamp(22, 34).toDouble(),
+                horizontal: (constraints.maxWidth * 0.062)
+                    .clamp(20, 32)
+                    .toDouble(),
                 vertical: 12,
               ),
               child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight - 24),
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxHeight - 24,
+                ),
                 child: child,
               ),
             ),

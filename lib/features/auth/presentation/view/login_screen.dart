@@ -1,15 +1,21 @@
-import 'package:clean_ops/core/constants/brand_colors.dart';
-import 'package:clean_ops/core/routing/app_route_configuration.dart';
+import 'package:clean_ops/core/routing/app_router.dart';
 import 'package:clean_ops/features/auth/presentation/view/widgets/auth_brand_header.dart';
 import 'package:clean_ops/features/auth/presentation/view/widgets/auth_form_field.dart';
+import 'package:clean_ops/features/auth/presentation/view/widgets/auth_login_options_row.dart';
 import 'package:clean_ops/features/auth/presentation/view/widgets/auth_primary_button.dart';
+import 'package:clean_ops/features/auth/presentation/view/widgets/auth_signup_prompt.dart';
 import 'package:clean_ops/features/auth/presentation/view/widgets/auth_screen_shell.dart';
 import 'package:clean_ops/features/auth/presentation/view/widgets/auth_social_button.dart';
+import 'package:clean_ops/features/auth/presentation/view/widgets/auth_social_sign_in_divider.dart';
+import 'package:clean_ops/features/auth/presentation/view/widgets/auth_status_banner.dart';
+import 'package:clean_ops/features/auth/presentation/validation/auth_validators.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class LoginView extends StatefulWidget {
-  const LoginView({super.key});
+  const LoginView({this.notice, super.key});
+
+  final LoginNotice? notice;
 
   @override
   State<LoginView> createState() => _LoginViewState();
@@ -28,12 +34,15 @@ class _LoginViewState extends State<LoginView> {
     super.dispose();
   }
 
-  String? _required(String? value) =>
-      value == null || value.trim().isEmpty ? 'Required' : null;
-
   void _submit() {
     if (_formKey.currentState?.validate() ?? false) {
-      context.go(AppRouter.kHomeView);
+      if (widget.notice == LoginNotice.pending) {
+        context.go(AppRouter.kPendingApprovalView);
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Authentication is not connected yet.')),
+      );
     }
   }
 
@@ -46,79 +55,65 @@ class _LoginViewState extends State<LoginView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 14),
+            SizedBox(height: (width * .067).clamp(24, 30).toDouble()),
             const AuthBrandHeader(),
-            SizedBox(height: width * .045),
+            SizedBox(height: (width * .077).clamp(28, 34).toDouble()),
             const AuthPageHeading(
               title: 'Welcome Back',
-              subtitle: 'Your next step toward a cleaner\ncommunity starts here.',
+              subtitle:
+                  'Your next step toward a cleaner\ncommunity starts here.',
             ),
-            SizedBox(height: width * .075),
+            if (widget.notice != null) ...[
+              const SizedBox(height: 18),
+              AuthStatusBanner(
+                notice: widget.notice!,
+                onTap: widget.notice == LoginNotice.pending
+                    ? () => context.go(AppRouter.kPendingApprovalView)
+                    : null,
+              ),
+            ],
+            const SizedBox(height: 32),
             AuthFormField(
-              hint: 'Email or Phone Number',
-              icon: Icons.mail_outline,
+              hint: 'Email',
+              iconAsset: 'icon_mail.svg',
+              height: 54,
               controller: _identityController,
-              validator: _required,
+              keyboardType: TextInputType.emailAddress,
+              validator: AuthValidators.email,
             ),
-            const SizedBox(height: 13),
+            const SizedBox(height: 14),
             AuthFormField(
               hint: 'Password',
-              icon: Icons.lock_outline,
+              iconAsset: 'icon_lock.svg',
+              height: 54,
               controller: _passwordController,
-              validator: _required,
+              validator: AuthValidators.notEmpty,
               isPassword: true,
             ),
-            const SizedBox(height: 13),
-            Row(
-              children: [
-                SizedBox(
-                  width: 23,
-                  height: 23,
-                  child: Checkbox(
-                    value: _rememberMe,
-                    onChanged: (value) => setState(() => _rememberMe = value ?? false),
-                    activeColor: AppColors.orange,
-                    side: BorderSide.none,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-                  ),
-                ),
-                const SizedBox(width: 5),
-                const Text('Remember Me', style: TextStyle(color: AppColors.authMuted, fontSize: 11)),
-                const Spacer(),
-                TextButton(
-                  onPressed: () {},
-                  style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: Size.zero, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-                  child: const Text('Forgot Password?', style: TextStyle(color: AppColors.orange, fontSize: 11, decoration: TextDecoration.underline)),
-                ),
-              ],
+            const SizedBox(height: 26),
+            AuthLoginOptionsRow(
+              rememberMe: _rememberMe,
+              onRememberChanged: (value) =>
+                  setState(() => _rememberMe = value ?? false),
+              onForgotPassword: () =>
+                  context.push(AppRouter.kForgotPasswordView),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 24),
             AuthPrimaryButton(label: 'Log In', onPressed: _submit),
-            const SizedBox(height: 20),
-            Row(children: [
-              const Expanded(child: Divider(color: Color(0xFFE0E5EC))),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Text('Or continue with', style: TextStyle(color: AppColors.authMuted, fontSize: (width * .031).clamp(11, 13).toDouble())),
+            const SizedBox(height: 26),
+            const AuthSocialSignInDivider(),
+            const SizedBox(height: 18),
+            AuthSocialButton(
+              provider: 'Google',
+              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Google sign-in is not connected yet.'),
+                ),
               ),
-              const Expanded(child: Divider(color: Color(0xFFE0E5EC))),
-            ]),
-            const SizedBox(height: 12),
-            AuthSocialButton(provider: 'Google', onPressed: () {}),
-            const SizedBox(height: 9),
-            AuthSocialButton(provider: 'Microsoft', onPressed: () {}),
-            const SizedBox(height: 20),
-            Center(
-              child: Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  const Text("Don't have an account? ", style: TextStyle(color: AppColors.authMuted, fontSize: 11)),
-                  GestureDetector(
-                    onTap: () => context.push(AppRouter.kSignupView),
-                    child: const Text('Sign Up →', style: TextStyle(color: AppColors.orange, fontSize: 11, fontWeight: FontWeight.w600, decoration: TextDecoration.underline)),
-                  ),
-                ],
-              ),
+            ),
+            const SizedBox(height: 24),
+            AuthSignupPrompt(
+              onTap: () => context.push(AppRouter.kRoleSelectionView),
             ),
             const SizedBox(height: 10),
           ],

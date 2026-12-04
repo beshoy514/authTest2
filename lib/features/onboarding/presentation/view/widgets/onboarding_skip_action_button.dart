@@ -16,14 +16,17 @@ class CustomOnboardingSkipButton extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
         onTap: onPressed,
-        child: const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 13, vertical: 6),
-          child: Text(
-            'Skip',
-            style: TextStyle(
-              color: AppColors.navy,
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
+        child: const SizedBox(
+          width: 54,
+          height: 26,
+          child: Center(
+            child: Text(
+              'Skip',
+              style: TextStyle(
+                color: AppColors.navy,
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ),

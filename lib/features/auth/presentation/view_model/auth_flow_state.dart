@@ -1,11 +1,11 @@
 import 'package:equatable/equatable.dart';
 
-enum SignupAccountType { citizen, cleaningTeam }
+enum SignupAccountType { citizen, operatorCompany, fieldTeamMember }
 
 class AuthFlowState extends Equatable {
   const AuthFlowState({
     this.accountType = SignupAccountType.citizen,
-    this.acceptedTerms = false,
+    this.acceptedTerms = true,
   });
 
   final SignupAccountType accountType;

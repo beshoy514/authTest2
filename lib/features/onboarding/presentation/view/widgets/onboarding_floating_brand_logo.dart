@@ -1,25 +1,47 @@
+import 'package:clean_ops/core/widgets/custom_brand_mark.dart';
+import 'package:clean_ops/core/widgets/custom_brand_wordmark.dart';
 import 'package:flutter/material.dart';
 
 class CustomOnboardingBrandLogo extends StatelessWidget {
-  const CustomOnboardingBrandLogo({super.key});
+  const CustomOnboardingBrandLogo({
+    required this.top,
+    required this.scale,
+    super.key,
+  });
+
+  final double top;
+  final double scale;
 
   @override
   Widget build(BuildContext context) {
-    final topInset = MediaQuery.viewPaddingOf(context).top;
-    final logoWidth = (MediaQuery.sizeOf(context).width * (150 / 390))
-        .clamp(96.0, 150.0)
-        .toDouble();
-
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final markSize = 47 * scale;
+    final wordmarkWidth = 120 * scale;
     return Positioned(
-      top: topInset + logoWidth * (48 / 150),
-      left: 0,
-      right: 0,
-      child: Center(
-        child: Image.asset(
-          'assets/images/brand/logo_horizontal.png',
-          width: logoWidth,
-          height: logoWidth * (42 / 150),
-          fit: BoxFit.contain,
+      top: top * scale,
+      left: screenWidth * (112 / 390),
+      child: SizedBox(
+        width: 171 * scale,
+        height: 43 * scale,
+        child: Stack(
+          children: [
+            Positioned(
+              left: 0,
+              top: 0,
+              child: CustomBrandMark(
+                width: markSize,
+                height: markSize * (43 / 47),
+              ),
+            ),
+            Positioned(
+              left: 51 * scale,
+              top: 11 * scale,
+              child: CustomBrandWordmark(
+                width: wordmarkWidth,
+                height: 24 * scale,
+              ),
+            ),
+          ],
         ),
       ),
     );

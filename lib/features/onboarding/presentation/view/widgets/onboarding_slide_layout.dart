@@ -35,41 +35,17 @@ class CustomOnboardingSlide extends StatelessWidget {
     final screenHeight = media.size.height;
     final screenWidth = media.size.width;
     final isLandscape = screenWidth > screenHeight;
-    final isCompact = screenHeight < 780 || screenWidth < 360 || isLandscape;
     final scale = math
         .min(screenWidth / 390, screenHeight / 844)
-        .clamp(0.82, 1.0)
+        .clamp(0.72, 1.15)
         .toDouble();
     final heroHeight = math.min(
-      screenHeight *
-          (isLandscape
-              ? 0.38
-              : isCompact
-              ? 0.48
-              : 0.533),
-      screenWidth * 1.3,
+      470 * scale,
+      screenHeight * (isLandscape ? 0.58 : 0.68),
     );
-    final contentTopSpacing =
-        screenHeight *
-        (isLandscape
-            ? 0.035
-            : isCompact
-            ? 0.046
-            : 0.0592);
-    final titleDescriptionSpacing =
-        screenHeight *
-        (isLandscape
-            ? 0.018
-            : isCompact
-            ? 0.02
-            : 0.0213);
-    final indicatorButtonSpacing =
-        screenHeight *
-        (isLandscape
-            ? 0.025
-            : isCompact
-            ? 0.034
-            : 0.038);
+    final contentTopSpacing = 30 * scale;
+    final titleDescriptionSpacing = 18 * scale;
+    final indicatorButtonSpacing = 34 * scale;
 
     return Column(
       children: [
@@ -83,7 +59,7 @@ class CustomOnboardingSlide extends StatelessWidget {
                 imagePath: slide.imageAsset,
                 fit: BoxFit.cover,
               ),
-              const CustomOnboardingBrandLogo(),
+              CustomOnboardingBrandLogo(top: slide.logoTop, scale: scale),
               CustomOnboardingHeader(
                 showBackButton: pageIndex > 0,
                 onBack: onBack,
@@ -99,7 +75,7 @@ class CustomOnboardingSlide extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsetsDirectional.only(
                   top: contentTopSpacing,
-                  bottom: bottomInset + (isCompact ? 8 : 12) * scale,
+                  bottom: bottomInset + 20 * scale,
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

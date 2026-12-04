@@ -1,0 +1,54 @@
+import 'package:clean_ops/core/constants/brand_colors.dart';
+import 'package:flutter/material.dart';
+
+class AuthLoginOptionsRow extends StatelessWidget {
+  const AuthLoginOptionsRow({
+    required this.rememberMe,
+    required this.onRememberChanged,
+    required this.onForgotPassword,
+    super.key,
+  });
+
+  final bool rememberMe;
+  final ValueChanged<bool?> onRememberChanged;
+  final VoidCallback onForgotPassword;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      SizedBox(
+        width: 24,
+        height: 24,
+        child: Checkbox(
+          value: rememberMe,
+          onChanged: onRememberChanged,
+          activeColor: AppColors.orange,
+          side: BorderSide.none,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+        ),
+      ),
+      const SizedBox(width: 5),
+      const Text(
+        'Remember Me',
+        style: TextStyle(color: AppColors.authMuted, fontSize: 14),
+      ),
+      const Spacer(),
+      TextButton(
+        onPressed: onForgotPassword,
+        style: TextButton.styleFrom(
+          padding: EdgeInsets.zero,
+          minimumSize: Size.zero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+        child: const Text(
+          'Forgot Password?',
+          style: TextStyle(
+            color: AppColors.orange,
+            fontSize: 14,
+            decoration: TextDecoration.underline,
+          ),
+        ),
+      ),
+    ],
+  );
+}

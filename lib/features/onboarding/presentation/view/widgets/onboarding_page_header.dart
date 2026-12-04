@@ -16,10 +16,8 @@ class CustomOnboardingHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final topInset = MediaQuery.viewPaddingOf(context).top;
-
     return Positioned(
-      top: topInset + 8,
+      top: 44,
       left: 18,
       right: 18,
       child: Row(

@@ -9,6 +9,7 @@ List<OnboardingSlide> getOnboardingSlides() => [
         'Join us in transforming your\n'
         'neighborhood one report at a time.',
     actionLabel: 'Next',
+    logoTop: 57,
   ),
   OnboardingSlide(
     imageAsset: 'assets/images/onboarding_report.png',
@@ -18,6 +19,7 @@ List<OnboardingSlide> getOnboardingSlides() => [
         'in need. Simply capture the waste and\n'
         'its location to get it resolved quickly.',
     actionLabel: 'Next',
+    logoTop: 67,
   ),
   OnboardingSlide(
     imageAsset: 'assets/images/onboarding_trust.png',
@@ -27,5 +29,6 @@ List<OnboardingSlide> getOnboardingSlides() => [
         'is verified and marked for collection,\n'
         'contributing to a cleaner city.',
     actionLabel: 'Get Started',
+    logoTop: 82,
   ),
 ];

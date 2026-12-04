@@ -1,17 +1,41 @@
+import 'dart:math' as math;
+
+import 'package:clean_ops/core/widgets/custom_brand_mark.dart';
+import 'package:clean_ops/core/widgets/custom_brand_wordmark.dart';
 import 'package:flutter/material.dart';
 
 class CustomSplashLogo extends StatelessWidget {
-  const CustomSplashLogo({this.size = 180, super.key});
+  const CustomSplashLogo({
+    required this.scale,
+    required this.safeTopInset,
+    super.key,
+  });
 
-  final double size;
+  final double scale;
+  final double safeTopInset;
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      'assets/images/brand/logo_full.png',
-      width: size,
-      height: size * (190 / 180),
-      fit: BoxFit.contain,
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Positioned(
+          top: math.max(0, 150 * scale - safeTopInset),
+          left: 0,
+          right: 0,
+          child: Center(
+            child: CustomBrandMark(width: 200 * scale, height: 185 * scale),
+          ),
+        ),
+        Positioned(
+          top: math.max(0, 344 * scale - safeTopInset),
+          left: 0,
+          right: 0,
+          child: Center(
+            child: CustomBrandWordmark(width: 262 * scale, height: 51 * scale),
+          ),
+        ),
+      ],
     );
   }
 }

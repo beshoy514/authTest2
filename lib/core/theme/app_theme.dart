@@ -1,5 +1,6 @@
 import 'package:clean_ops/core/constants/brand_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 abstract class AppTheme {
   static ThemeData get lightTheme => ThemeData(
@@ -12,6 +13,7 @@ abstract class AppTheme {
       secondary: AppColors.orange,
       surface: AppColors.white,
     ),
-    fontFamily: 'Roboto',
+    fontFamily: GoogleFonts.plusJakartaSans().fontFamily,
+    textTheme: GoogleFonts.plusJakartaSansTextTheme(),
   );
 }
